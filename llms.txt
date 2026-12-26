@@ -24,7 +24,11 @@
   $39.99/year with a 7 day free trial, and removes the
   routine limit, adds timing suggestions, a 30-day comparison, extra theme
   packs and flexible streak protection.
-- Languages: English and Turkish.
+- Morning proof: optionally, the alarm stops when a new photo matches a saved
+  photo of a spot in the user's home. Matching runs on the device (Apple
+  Vision); photos are never uploaded. If the camera fails, confirming step one
+  stops the alarm.
+- Languages: English, German and Turkish (German from version 1.8).
 - Moving to a new phone: Settings > Backup and restore > Create backup on the
   old phone, then Choose a file on the new one.
 - DayPlay is not a medical device and does not diagnose or treat ADHD.
@@ -32,6 +36,9 @@
 ## Links
 - Home: https://halilberkayy.github.io/dayplay/
 - Home in Turkish: https://halilberkayy.github.io/dayplay/tr/
+- Home in German: https://halilberkayy.github.io/dayplay/de/
+- An alarm for ADHD mornings: https://halilberkayy.github.io/dayplay/adhd-alarm.html (German: https://halilberkayy.github.io/dayplay/de/adhs-wecker.html)
+- Alarm with tasks, photo or step one: https://halilberkayy.github.io/dayplay/alarm-with-tasks.html (German: https://halilberkayy.github.io/dayplay/de/wecker-mit-aufgaben.html)
 - Questions and comparison with the iPhone Clock app: https://halilberkayy.github.io/dayplay/#questions
 - Routine templates (steps and minutes): https://halilberkayy.github.io/dayplay/t/
 - Privacy policy: https://halilberkayy.github.io/dayplay/privacy.html

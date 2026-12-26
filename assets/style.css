@@ -1,27 +1,29 @@
-/* DayPlay — "Dawn over still water".
-   Uygulamayla aynı palet ve tipografi ritmi; düşük uyaran, tek sıcak vurgu. */
+/* DayPlay, "Kâğıt ve Işık" (DESIGN.md v7): nötr grafit ve kâğıt; renk yalnız
+   fotoğraftan gelir. Birincil düğme mürekkep/kâğıt dolgu, turuncu vurgu yok. */
+@font-face {
+  font-family: "Newsreader Display";
+  src: url("newsreader-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
-  --petrol-900: #071f25;
-  --petrol-700: #0e3a43;
-  --petrol-500: #2a6b77;
-  --petrol-300: #8fbfc7;
-  --apricot: #d97f3e;
-  --apricot-soft: #f4a261;
-  --bg: #f4f3f0;
-  --surface: #fbfaf8;
-  --outline: #d8d5cf;
-  --ink: #1c2a2e;
-  --ink-2: #5a6b6f;
+  color-scheme: light dark;
+  --bg: #f3efe8;
+  --surface: #faf7f2;
+  --outline: #d9d3c8;
+  --ink: #131211;
+  --ink-2: #5c564d;
+  --mark: #0e3a43;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c181c;
-    --surface: #102025;
-    --outline: #2c444b;
-    --ink: #e9efef;
-    --ink-2: #9fb3b6;
-    --apricot: #f4a261;
+    --bg: #131211;
+    --surface: #1d1c1a;
+    --outline: #37342f;
+    --ink: #f3efe8;
+    --ink-2: #aba398;
   }
 }
 
@@ -51,7 +53,7 @@ header {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(160deg, var(--petrol-500), var(--petrol-900));
+  background: linear-gradient(160deg, #2a6b77, #071f25);
   display: grid;
   place-items: center;
   flex: none;
@@ -74,18 +76,24 @@ nav a {
 
 nav a:hover, nav a[aria-current="page"] {
   color: var(--ink);
-  border-bottom-color: var(--apricot);
+  border-bottom-color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(28px, 6vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: "Newsreader Display", Georgia, serif;
+  font-weight: 600;
+  text-wrap: balance;
+  font-size: clamp(34px, 8vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.012em;
   margin: 12px 0 6px;
 }
 
 h2 {
-  font-size: 20px;
+  font-family: "Newsreader Display", Georgia, serif;
+  font-weight: 600;
+  font-size: 25px;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   margin: 36px 0 8px;
 }
@@ -106,7 +114,7 @@ p, li { color: var(--ink); }
 ul { padding-left: 22px; }
 li { margin: 6px 0; }
 
-a { color: var(--apricot); }
+a { color: var(--ink); text-underline-offset: 3px; }
 
 .card {
   background: var(--surface);
@@ -147,8 +155,8 @@ h3 {
    ikinci bir CTA birincinin tıklanma oranını doğrudan böler. */
 .cta {
   display: inline-block;
-  background: var(--apricot);
-  color: #fff;
+  background: var(--ink);
+  color: var(--bg);
   text-decoration: none;
   font-weight: 600;
   border-radius: 999px;
@@ -156,7 +164,8 @@ h3 {
   margin: 4px 0 8px;
 }
 
-.cta:hover { filter: brightness(1.06); }
+.cta:hover { opacity: .88; }
+.cta:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Gizlilik tablosu: ne toplanıyor / neden / kim işliyor / hukuki dayanak.
    Dar ekranda yatay kaydırılır, sayfanın kendisi kaymaz. */
@@ -189,3 +198,21 @@ table.compare th, table.compare td { min-width: 0; padding: 8px 10px; }
 table.compare thead th:first-child { width: 30%; }
 
 .lang h3 { font-size: 15px; }
+
+/* 1.8: uygulamanın gerçek ekranları (mağaza kareleri). Dar ekranda yatay kayar,
+   sayfanın kendisi kaymaz. */
+.shots {
+  display: flex;
+  gap: 12px;
+  margin: 24px -20px 28px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.shots img {
+  flex: 0 0 auto;
+  width: clamp(200px, 31%, 232px);
+  height: auto;
+  border-radius: 18px;
+  scroll-snap-align: center;
+}
